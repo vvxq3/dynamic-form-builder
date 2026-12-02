@@ -172,14 +172,14 @@ const FormBuilder = () => {
           <span>Back to Dashboard</span>
         </button>
 
-        <div className="flex justify-between items-start">
-          <div className="flex-1 mr-4">
+        <div className="flex justify-between items-start flex-wrap gap-4">
+          <div className="flex-1 min-w-0 mr-4">
             <input
               type="text"
               value={form.title}
               onChange={(e) => setForm({ ...form, title: e.target.value })}
               placeholder="Form Title"
-              className="text-3xl font-bold w-full border-none focus:outline-none focus:ring-0 bg-transparent mb-2"
+              className="text-2xl md:text-3xl font-bold w-full border-none focus:outline-none focus:ring-0 bg-transparent mb-2"
             />
             <textarea
               value={form.description}
@@ -190,20 +190,20 @@ const FormBuilder = () => {
             />
           </div>
 
-          <div className="flex space-x-2">
+          <div className="flex flex-wrap gap-2">
             <button
               onClick={() => setShowPreview(true)}
-              className="btn-secondary flex items-center space-x-2"
+              className="btn-secondary flex items-center space-x-2 text-sm md:text-base"
             >
               <Eye className="w-4 h-4" />
-              <span>Preview</span>
+              <span className="hidden sm:inline">Preview</span>
             </button>
             <button
               onClick={handleSaveForm}
-              className="btn-primary flex items-center space-x-2"
+              className="btn-primary flex items-center space-x-2 text-sm md:text-base"
             >
               <Save className="w-4 h-4" />
-              <span>Save</span>
+              <span className="hidden sm:inline">Save</span>
             </button>
             {id && (
               <>
@@ -211,7 +211,7 @@ const FormBuilder = () => {
                   onClick={handlePublishForm}
                   className={`${
                     form.isPublished ? 'btn-secondary' : 'btn-primary'
-                  } flex items-center space-x-2`}
+                  } flex items-center space-x-2 text-sm md:text-base`}
                 >
                   <span>{form.isPublished ? 'Unpublish' : 'Publish'}</span>
                 </button>
@@ -229,14 +229,15 @@ const FormBuilder = () => {
         </div>
       </div>
 
-      <div className="grid grid-cols-12 gap-6">
+      {/* Mobile: Stack vertically, Desktop: 3-column grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Field Palette */}
-        <div className="col-span-2">
+        <div className="lg:col-span-2">
           <FieldPalette onAddField={addField} />
         </div>
 
         {/* Form Canvas */}
-        <div className="col-span-7">
+        <div className="lg:col-span-7">
           <div className="card min-h-[500px]">
             <h3 className="text-lg font-semibold mb-4">Form Fields</h3>
             {form.fields.length === 0 ? (
@@ -273,7 +274,7 @@ const FormBuilder = () => {
         </div>
 
         {/* Properties Panel */}
-        <div className="col-span-3">
+        <div className="lg:col-span-3">
           <FieldPropertiesPanel
             field={form.fields.find((f) => f.id === selectedField)}
             onUpdate={(updates) => updateField(selectedField, updates)}

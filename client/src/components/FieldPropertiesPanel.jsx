@@ -3,7 +3,7 @@ import { Plus, X } from 'lucide-react'
 const FieldPropertiesPanel = ({ field, onUpdate }) => {
   if (!field) {
     return (
-      <div className="card sticky top-20">
+      <div className="card lg:sticky lg:top-20">
         <div className="text-center py-8 text-gray-500">
           <p>Select a field to edit its properties</p>
         </div>
@@ -30,7 +30,7 @@ const FieldPropertiesPanel = ({ field, onUpdate }) => {
   }
 
   return (
-    <div className="card sticky top-20 max-h-[calc(100vh-120px)] overflow-y-auto">
+    <div className="card lg:sticky lg:top-20 max-h-[calc(100vh-120px)] overflow-y-auto">
       <h3 className="text-sm font-semibold text-gray-700 mb-4 uppercase tracking-wide">
         Field Properties
       </h3>
